@@ -1,0 +1,38 @@
+{
+  "baseline_note": "Baseline outputs are snapshots from this engine, not independent mathematical ground truth.",
+  "case_count": 300,
+  "cases_bytes": 13982779,
+  "cases_file": "cases.jsonl",
+  "cases_sha256": "f8c83da27a502c8570d4bea744b890e5c9a11fb022ac367f034f3790b7d8b541",
+  "engine_version": "0.3.0",
+  "generator_seed": 20260926,
+  "invalid_count": 32,
+  "max_alternatives": 10,
+  "max_experts": 250,
+  "max_trust_relations": 62250,
+  "model_version": "1.0.0",
+  "pattern_counts": {
+    "duplicate_evaluation": 8,
+    "high_uncertainty": 36,
+    "infeasible": 35,
+    "majority": 40,
+    "missing_evaluation": 8,
+    "noisy": 37,
+    "polarized": 39,
+    "self_trust": 8,
+    "trust_hub": 39,
+    "unanimous": 42,
+    "unknown_trust_reference": 8
+  },
+  "schema_version": "1.0",
+  "tier_counts": {
+    "n10": 64,
+    "n100": 32,
+    "n25": 64,
+    "n250": 16,
+    "n50": 48,
+    "small": 64,
+    "stress": 12
+  },
+  "valid_count": 268
+}
