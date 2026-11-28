@@ -1,5 +1,6 @@
-import { useState } from 'react'
-import { Alert, Box, Container, Snackbar, Stack, Tab, Tabs, Typography } from '@mui/material'
+import { lazy, Suspense, useState } from 'react'
+import { Alert, Box, Button, Container, LinearProgress, Snackbar, Stack, Tab, Tabs, Typography } from '@mui/material'
+import SensorsRoundedIcon from '@mui/icons-material/SensorsRounded'
 import RuleRoundedIcon from '@mui/icons-material/RuleRounded'
 import HistoryRoundedIcon from '@mui/icons-material/HistoryRounded'
 import ScienceRoundedIcon from '@mui/icons-material/ScienceRounded'
@@ -11,7 +12,17 @@ import { ResultView } from './ResultView'
 import { TestingView } from './TestingView'
 import type { DecisionRequest, DecisionResult, ValidationReport } from './types'
 
+const Monitoring = lazy(() => import('./modules/monitoring/Access').then(module => ({ default: module.MonitoringAccess })))
+
 export function App() {
+  const [monitoring, setMonitoring] = useState(() => new URLSearchParams(window.location.search).get('module') === 'monitoring')
+  const changeModule = (next: boolean) => {
+    setMonitoring(next)
+    const url = new URL(window.location.href)
+    if (next) url.searchParams.set('module', 'monitoring')
+    else url.searchParams.delete('module')
+    window.history.replaceState(null, '', url)
+  }
   const [tab, setTab] = useState(0)
   const [form, setForm] = useState<DecisionRequest>(demoRequest)
   const [submitted, setSubmitted] = useState<DecisionRequest | null>(null)
@@ -45,6 +56,13 @@ export function App() {
   }
   return <Box minHeight="100vh" pb={8}>
     <Container maxWidth="lg" sx={{ pt: { xs: 2, md: 4 } }}>
+      <Box component="nav" aria-label="Модули системы" display="flex" gap={1} flexWrap="wrap" pb={1.75}>
+        <Button variant={!monitoring ? 'contained' : 'outlined'} aria-pressed={!monitoring}
+          startIcon={<RuleRoundedIcon />} onClick={() => changeModule(false)}>Групповые решения</Button>
+        <Button variant={monitoring ? 'contained' : 'outlined'} aria-pressed={monitoring}
+          startIcon={<SensorsRoundedIcon />} onClick={() => changeModule(true)}>Мониторинг</Button>
+      </Box>
+      {monitoring ? <Suspense fallback={<LinearProgress aria-label="Загрузка мониторинга" />}><Monitoring /></Suspense> : <>
       <Box className="hero">
         <Typography variant="overline" sx={{ opacity: .8, letterSpacing: '.16em' }}>МОДУЛЬ ПОДДЕРЖКИ РЕШЕНИЙ</Typography>
         <Typography variant="h4" sx={{ mt: 1, maxWidth: 720 }}>Групповое решение при чрезвычайной ситуации</Typography>
@@ -70,6 +88,7 @@ export function App() {
       <Typography variant="caption" color="text.secondary" display="block" textAlign="center" mt={5}>
         Исследовательский прототип. Допустимость и безопасность маршрутов задаются внешней подсистемой.
       </Typography>
+      </>}
     </Container>
     <Snackbar open={Boolean(message)} autoHideDuration={4500} onClose={() => setMessage('')}
       anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}>

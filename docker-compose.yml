@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:16
+    image: postgis/postgis:16-3.7
     env_file: .env
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -13,13 +13,25 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+  monitoring-redis:
+    image: redis:7.2.12-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - monitoring_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
   backend:
     build: ./backend
     env_file: .env
     environment:
+      MONITORING_AUTH_REQUIRED: ${MONITORING_AUTH_REQUIRED:-true}
       SYNTHETIC_DATASET_DIR: /app/datasets/synthetic/v1
+      MONITORING_REDIS_URL: ${MONITORING_REDIS_URL:-redis://monitoring-redis:6379/0}
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     volumes:
       - ./datasets/synthetic/v1:/app/datasets/synthetic/v1:ro
     depends_on:
@@ -30,6 +42,32 @@ services:
       interval: 10s
       timeout: 3s
       retries: 10
+  monitoring-worker:
+    build: ./backend
+    command: ["python", "-m", "app.monitoring.worker"]
+    env_file: .env
+    restart: unless-stopped
+    environment:
+      MONITORING_REDIS_URL: ${MONITORING_REDIS_URL:-redis://monitoring-redis:6379/0}
+    depends_on:
+      monitoring-redis:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+  monitoring-collector:
+    build: ./backend
+    command: ["python", "-m", "app.monitoring.collector"]
+    env_file: .env
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+  monitoring-mqtt:
+    image: eclipse-mosquitto:2.0.22
+    profiles: ["mqtt-test"]
+    volumes:
+      - ./config/mosquitto/test.conf:/mosquitto/config/mosquitto.conf:ro
+      - monitoring_mqtt_data:/mosquitto/data
   frontend:
     build: ./frontend
     ports:
@@ -45,3 +83,5 @@ services:
 
 volumes:
   postgres_data:
+  monitoring_redis_data:
+  monitoring_mqtt_data:
