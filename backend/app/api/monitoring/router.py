@@ -9,6 +9,7 @@ from starlette.concurrency import run_in_threadpool
 from app.api.dependencies import SessionDependency
 from app.api.monitoring.auth import require_operator
 from app.api.monitoring.filters import in_dataset
+from app.api.monitoring.water_level import water_assessment
 from app.core.settings import settings
 from app.db.monitoring import ProcessedEvent, RawEvent
 from app.db.spatial import Geography
@@ -24,6 +25,7 @@ from app.monitoring.schemas import (
 )
 from app.monitoring.state_store import WindowResult, normalized_adapter
 from app.monitoring.synchronization import utc
+from app.monitoring.water_level import WaterAssessment
 
 router = APIRouter(prefix="/api/v1/monitoring", tags=["monitoring"])
 
@@ -196,16 +198,24 @@ class ProcessedView(Contract):
     method_version: str
     measurements: list[NormalizedMeasurement]
     windows: list[WindowResult]
+    water_assessment: WaterAssessment | None = None
 
 
 @router.get("/events/{raw_id}/processed")
 def processed(raw_id: int, session: SessionDependency) -> ProcessedView:
-    row = session.get(ProcessedEvent, raw_id)
-    if row is None:
+    entry = session.execute(
+        select(ProcessedEvent, RawEvent)
+        .join(RawEvent, RawEvent.id == ProcessedEvent.raw_id)
+        .where(ProcessedEvent.raw_id == raw_id)
+    ).one_or_none()
+    if entry is None:
         raise HTTPException(404, "Processed event not found")
+    row, raw = entry
+    measurements = normalized_adapter.validate_python(row.payload["measurements"])
     return ProcessedView(
         raw_id=row.raw_id,
         method_version=row.method_version,
-        measurements=normalized_adapter.validate_python(row.payload["measurements"]),
+        measurements=measurements,
         windows=[WindowResult.model_validate(item) for item in row.payload.get("windows", [])],
+        water_assessment=water_assessment(session, raw, measurements),
     )

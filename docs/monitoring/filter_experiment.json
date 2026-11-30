@@ -1,0 +1,334 @@
+{
+  "experiment": "monitoring-water-level-filters-v1",
+  "experiment_script_sha256": "f306e116b68266efa5185bb2e07c2dc0c5e4e7e62c3f01b144ba58e0c9df362f",
+  "runtime": {
+    "os": "Darwin",
+    "machine": "x86_64",
+    "python": "3.14.6"
+  },
+  "monitoring_method": "zone-fusion-1.1",
+  "policy": {
+    "window": {
+      "duration_seconds": 60,
+      "step_seconds": 60,
+      "lateness_seconds": 120
+    },
+    "weights": {
+      "reliability": 0.25,
+      "completeness": 0.15,
+      "freshness": 0.25,
+      "validity": 0.2,
+      "consistency": 0.15
+    },
+    "profiles": {}
+  },
+  "baseline_samples": 3,
+  "high_water_m": 2.0,
+  "runs": [
+    {
+      "scenario": {
+        "kind": "flood",
+        "seed": 11,
+        "start": "2026-01-01T00:00:00Z",
+        "center": [
+          38.925,
+          47.221
+        ],
+        "stations": [],
+        "zone": null,
+        "sensor_count": 3,
+        "duration_seconds": 120,
+        "frequency_hz": 1.0,
+        "intensity": 1.0,
+        "noise": 0.03,
+        "missing": 0.1,
+        "outliers": 0.05,
+        "duplicates": 0.0,
+        "conflicts": 0.0,
+        "max_delay_seconds": 0
+      },
+      "manifest": {
+        "generator_version": "monitoring-scenarios-1.0",
+        "content_sha256": "68a03ec4c33689b3706211393260dfae9c5be0df4f7628bacf2eb4141ef20bb4",
+        "event_count": 327,
+        "truth_count": 360
+      },
+      "measured_points": 324,
+      "expected_points": 360,
+      "clean_high_points": 101,
+      "below_threshold_points": 218,
+      "methods": {
+        "monitoring_preserved": {
+          "mae_m": 0.1682840862355967,
+          "rmse_m": 0.7550944767371753,
+          "clean_high_retention": 1,
+          "below_threshold_false_alert_rate": 0.04128440366972477
+        },
+        "moving_mean": {
+          "mae_m": 0.15885970227263366,
+          "rmse_m": 0.41353265061449657,
+          "clean_high_retention": 0.9702970297029703,
+          "below_threshold_false_alert_rate": 0.04128440366972477
+        },
+        "moving_median": {
+          "mae_m": 0.02933378298971184,
+          "rmse_m": 0.0365022708246225,
+          "clean_high_retention": 0.9801980198019802,
+          "below_threshold_false_alert_rate": 0
+        }
+      },
+      "monitoring_outlier_flags": {
+        "injected": 14,
+        "flagged": 38,
+        "true_positives": 14,
+        "precision": 0.3684210526315789,
+        "recall": 1.0,
+        "f1": 0.5384615384615384
+      }
+    },
+    {
+      "scenario": {
+        "kind": "flood",
+        "seed": 23,
+        "start": "2026-01-01T00:00:00Z",
+        "center": [
+          38.925,
+          47.221
+        ],
+        "stations": [],
+        "zone": null,
+        "sensor_count": 3,
+        "duration_seconds": 120,
+        "frequency_hz": 1.0,
+        "intensity": 1.0,
+        "noise": 0.03,
+        "missing": 0.1,
+        "outliers": 0.05,
+        "duplicates": 0.0,
+        "conflicts": 0.0,
+        "max_delay_seconds": 0
+      },
+      "manifest": {
+        "generator_version": "monitoring-scenarios-1.0",
+        "content_sha256": "b5e6ce4e42e996e02d40df49ff116da694313c3446e3d315ba75c36316955420",
+        "event_count": 330,
+        "truth_count": 360
+      },
+      "measured_points": 327,
+      "expected_points": 360,
+      "clean_high_points": 102,
+      "below_threshold_points": 217,
+      "methods": {
+        "monitoring_preserved": {
+          "mae_m": 0.22371885186850154,
+          "rmse_m": 0.9520508515694343,
+          "clean_high_retention": 0.9803921568627451,
+          "below_threshold_false_alert_rate": 0.041474654377880185
+        },
+        "moving_mean": {
+          "mae_m": 0.22094900578593266,
+          "rmse_m": 0.6045048477350266,
+          "clean_high_retention": 0.9803921568627451,
+          "below_threshold_false_alert_rate": 0.03225806451612903
+        },
+        "moving_median": {
+          "mae_m": 0.08292772932721704,
+          "rmse_m": 0.5588772399696105,
+          "clean_high_retention": 0.9607843137254902,
+          "below_threshold_false_alert_rate": 0
+        }
+      },
+      "monitoring_outlier_flags": {
+        "injected": 17,
+        "flagged": 38,
+        "true_positives": 16,
+        "precision": 0.42105263157894735,
+        "recall": 0.9411764705882353,
+        "f1": 0.5818181818181818
+      }
+    },
+    {
+      "scenario": {
+        "kind": "flood",
+        "seed": 37,
+        "start": "2026-01-01T00:00:00Z",
+        "center": [
+          38.925,
+          47.221
+        ],
+        "stations": [],
+        "zone": null,
+        "sensor_count": 3,
+        "duration_seconds": 120,
+        "frequency_hz": 1.0,
+        "intensity": 1.0,
+        "noise": 0.03,
+        "missing": 0.1,
+        "outliers": 0.05,
+        "duplicates": 0.0,
+        "conflicts": 0.0,
+        "max_delay_seconds": 0
+      },
+      "manifest": {
+        "generator_version": "monitoring-scenarios-1.0",
+        "content_sha256": "ac06c8fa9a41202b1ef5da25327afefc46db5ad1d892e35ba6a08ad3d94e431b",
+        "event_count": 335,
+        "truth_count": 360
+      },
+      "measured_points": 332,
+      "expected_points": 360,
+      "clean_high_points": 98,
+      "below_threshold_points": 229,
+      "methods": {
+        "monitoring_preserved": {
+          "mae_m": 0.2156118040391566,
+          "rmse_m": 0.8563586728185676,
+          "clean_high_retention": 0.9897959183673469,
+          "below_threshold_false_alert_rate": 0.06986899563318777
+        },
+        "moving_mean": {
+          "mae_m": 0.20068458369578304,
+          "rmse_m": 0.4583272367742965,
+          "clean_high_retention": 0.9693877551020408,
+          "below_threshold_false_alert_rate": 0.048034934497816595
+        },
+        "moving_median": {
+          "mae_m": 0.03013743946887539,
+          "rmse_m": 0.06524610531062429,
+          "clean_high_retention": 0.9693877551020408,
+          "below_threshold_false_alert_rate": 0
+        }
+      },
+      "monitoring_outlier_flags": {
+        "injected": 21,
+        "flagged": 37,
+        "true_positives": 19,
+        "precision": 0.5135135135135135,
+        "recall": 0.9047619047619048,
+        "f1": 0.6551724137931034
+      }
+    },
+    {
+      "scenario": {
+        "kind": "flood",
+        "seed": 53,
+        "start": "2026-01-01T00:00:00Z",
+        "center": [
+          38.925,
+          47.221
+        ],
+        "stations": [],
+        "zone": null,
+        "sensor_count": 3,
+        "duration_seconds": 120,
+        "frequency_hz": 1.0,
+        "intensity": 1.0,
+        "noise": 0.03,
+        "missing": 0.1,
+        "outliers": 0.05,
+        "duplicates": 0.0,
+        "conflicts": 0.0,
+        "max_delay_seconds": 0
+      },
+      "manifest": {
+        "generator_version": "monitoring-scenarios-1.0",
+        "content_sha256": "1fce5b23d0a57e6ec3a88baf6b4a52e6cc7bfc21371690bba4df25b46371586a",
+        "event_count": 328,
+        "truth_count": 360
+      },
+      "measured_points": 325,
+      "expected_points": 360,
+      "clean_high_points": 104,
+      "below_threshold_points": 218,
+      "methods": {
+        "monitoring_preserved": {
+          "mae_m": 0.13454175965948717,
+          "rmse_m": 0.6633799994118121,
+          "clean_high_retention": 0.9711538461538461,
+          "below_threshold_false_alert_rate": 0.045871559633027525
+        },
+        "moving_mean": {
+          "mae_m": 0.1389856231374358,
+          "rmse_m": 0.38959627025981364,
+          "clean_high_retention": 0.9711538461538461,
+          "below_threshold_false_alert_rate": 0.03669724770642202
+        },
+        "moving_median": {
+          "mae_m": 0.039570617583589644,
+          "rmse_m": 0.13022656467661362,
+          "clean_high_retention": 0.9519230769230769,
+          "below_threshold_false_alert_rate": 0.0045871559633027525
+        }
+      },
+      "monitoring_outlier_flags": {
+        "injected": 11,
+        "flagged": 35,
+        "true_positives": 9,
+        "precision": 0.2571428571428571,
+        "recall": 0.8181818181818182,
+        "f1": 0.391304347826087
+      }
+    },
+    {
+      "scenario": {
+        "kind": "flood",
+        "seed": 71,
+        "start": "2026-01-01T00:00:00Z",
+        "center": [
+          38.925,
+          47.221
+        ],
+        "stations": [],
+        "zone": null,
+        "sensor_count": 3,
+        "duration_seconds": 120,
+        "frequency_hz": 1.0,
+        "intensity": 1.0,
+        "noise": 0.03,
+        "missing": 0.1,
+        "outliers": 0.05,
+        "duplicates": 0.0,
+        "conflicts": 0.0,
+        "max_delay_seconds": 0
+      },
+      "manifest": {
+        "generator_version": "monitoring-scenarios-1.0",
+        "content_sha256": "e0b2571af05dd8abdee7656194ba27f6ecd53eb05a18ce731b85e80bd4e97ad3",
+        "event_count": 321,
+        "truth_count": 360
+      },
+      "measured_points": 318,
+      "expected_points": 360,
+      "clean_high_points": 101,
+      "below_threshold_points": 213,
+      "methods": {
+        "monitoring_preserved": {
+          "mae_m": 0.1526858403710692,
+          "rmse_m": 0.6852983109735444,
+          "clean_high_retention": 0.9900990099009901,
+          "below_threshold_false_alert_rate": 0.04225352112676056
+        },
+        "moving_mean": {
+          "mae_m": 0.1523912480393081,
+          "rmse_m": 0.3885861866849282,
+          "clean_high_retention": 0.9603960396039604,
+          "below_threshold_false_alert_rate": 0.03755868544600939
+        },
+        "moving_median": {
+          "mae_m": 0.03552837812421374,
+          "rmse_m": 0.06904737258541739,
+          "clean_high_retention": 0.9603960396039604,
+          "below_threshold_false_alert_rate": 0
+        }
+      },
+      "monitoring_outlier_flags": {
+        "injected": 13,
+        "flagged": 43,
+        "true_positives": 12,
+        "precision": 0.27906976744186046,
+        "recall": 0.9230769230769231,
+        "f1": 0.42857142857142855
+      }
+    }
+  ]
+}

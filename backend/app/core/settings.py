@@ -8,6 +8,7 @@ from app.monitoring.connections import NetworkEndpoint
 from app.monitoring.delivery import DeliveryPolicy
 from app.monitoring.fusion import FusionPolicy
 from app.monitoring.schemas import Identifier
+from app.monitoring.water_level import WaterStation
 
 
 class Settings(BaseSettings):
@@ -26,6 +27,9 @@ class Settings(BaseSettings):
     monitoring_stream: str = "evacuation:monitoring:v1"
     monitoring_delivery: DeliveryPolicy = Field(default_factory=DeliveryPolicy)
     monitoring_fusion: FusionPolicy = Field(default_factory=FusionPolicy)
+    monitoring_water_stations: dict[Identifier, WaterStation] = Field(
+        default_factory=dict, max_length=128
+    )
     monitoring_max_event_bytes: int = Field(default=262144, gt=0)
     monitoring_max_import_bytes: int = Field(default=2_097_152, gt=0)
     monitoring_max_import_items: int = Field(default=1000, gt=0)
@@ -36,6 +40,14 @@ class Settings(BaseSettings):
         tokens = {user.token.get_secret_value() for user in self.monitoring_auth_users.values()}
         if len(tokens) != len(self.monitoring_auth_users):
             raise ValueError("Monitoring account tokens must be distinct")
+        return self
+
+    @model_validator(mode="after")
+    def unique_water_sources(self) -> Self:
+        sources = [source for station in self.monitoring_water_stations.values()
+                   for source in station.sources]
+        if len(sources) != len(set(sources)):
+            raise ValueError("A source can belong to only one water station")
         return self
 
 

@@ -1,0 +1,1148 @@
+{
+  "experiment": "paired-water-confirmation-v1",
+  "assessment_method": "water-level-quality-1.0",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "peak_seconds": 120,
+  "horizon_seconds": 300,
+  "conditions": {
+    "on_time": {
+      "station": {
+        "sources": {
+          "a": "sensor-a",
+          "b": "sensor-b"
+        },
+        "high_m": 2.0,
+        "minimum_m": 0.0,
+        "maximum_m": 10.0,
+        "agreement_m": 0.15,
+        "jump_m": 0.5,
+        "max_gap_seconds": 90,
+        "peer_skew_seconds": 15
+      },
+      "pairs": 10,
+      "real_confirmed": 10,
+      "real_not_confirmed": 0,
+      "median_confirmation_seconds": 7.5,
+      "false_confirmed": 0,
+      "real_final_statuses": {
+        "corroborated_high": 10
+      },
+      "fault_final_statuses": {
+        "conflicting_readings": 10
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "condition": "on_time",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "conflicting_readings",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 0,
+          "condition": "on_time",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 11
+        },
+        {
+          "seed": 1,
+          "condition": "on_time",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "conflicting_readings",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 1,
+          "condition": "on_time",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 4
+        },
+        {
+          "seed": 2,
+          "condition": "on_time",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "conflicting_readings",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 2,
+          "condition": "on_time",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 2
+        },
+        {
+          "seed": 3,
+          "condition": "on_time",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "conflicting_readings",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 3,
+          "condition": "on_time",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 6
+        },
+        {
+          "seed": 4,
+          "condition": "on_time",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "conflicting_readings",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 4,
+          "condition": "on_time",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 7
+        },
+        {
+          "seed": 5,
+          "condition": "on_time",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "conflicting_readings",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 5,
+          "condition": "on_time",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 13
+        },
+        {
+          "seed": 6,
+          "condition": "on_time",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "conflicting_readings",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 6,
+          "condition": "on_time",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 11
+        },
+        {
+          "seed": 7,
+          "condition": "on_time",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "conflicting_readings",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 7,
+          "condition": "on_time",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 8
+        },
+        {
+          "seed": 8,
+          "condition": "on_time",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "conflicting_readings",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 8,
+          "condition": "on_time",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 7
+        },
+        {
+          "seed": 9,
+          "condition": "on_time",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "conflicting_readings",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 9,
+          "condition": "on_time",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 11
+        }
+      ]
+    },
+    "delayed_peer": {
+      "station": {
+        "sources": {
+          "a": "sensor-a",
+          "b": "sensor-b"
+        },
+        "high_m": 2.0,
+        "minimum_m": 0.0,
+        "maximum_m": 10.0,
+        "agreement_m": 0.15,
+        "jump_m": 0.5,
+        "max_gap_seconds": 90,
+        "peer_skew_seconds": 15
+      },
+      "pairs": 10,
+      "real_confirmed": 10,
+      "real_not_confirmed": 0,
+      "median_confirmation_seconds": 61.5,
+      "false_confirmed": 0,
+      "real_final_statuses": {
+        "corroborated_high": 10
+      },
+      "fault_final_statuses": {
+        "conflicting_readings": 10
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "condition": "delayed_peer",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "conflicting_readings",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 0,
+          "condition": "delayed_peer",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 54
+        },
+        {
+          "seed": 1,
+          "condition": "delayed_peer",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "conflicting_readings",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 1,
+          "condition": "delayed_peer",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 57
+        },
+        {
+          "seed": 2,
+          "condition": "delayed_peer",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "conflicting_readings",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 2,
+          "condition": "delayed_peer",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 49
+        },
+        {
+          "seed": 3,
+          "condition": "delayed_peer",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "conflicting_readings",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 3,
+          "condition": "delayed_peer",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 61
+        },
+        {
+          "seed": 4,
+          "condition": "delayed_peer",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "conflicting_readings",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 4,
+          "condition": "delayed_peer",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 53
+        },
+        {
+          "seed": 5,
+          "condition": "delayed_peer",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "conflicting_readings",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 5,
+          "condition": "delayed_peer",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 79
+        },
+        {
+          "seed": 6,
+          "condition": "delayed_peer",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "conflicting_readings",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 6,
+          "condition": "delayed_peer",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 71
+        },
+        {
+          "seed": 7,
+          "condition": "delayed_peer",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "conflicting_readings",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 7,
+          "condition": "delayed_peer",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 64
+        },
+        {
+          "seed": 8,
+          "condition": "delayed_peer",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "conflicting_readings",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 8,
+          "condition": "delayed_peer",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 80
+        },
+        {
+          "seed": 9,
+          "condition": "delayed_peer",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "conflicting_readings",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 9,
+          "condition": "delayed_peer",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 62
+        }
+      ]
+    },
+    "missing_peer": {
+      "station": {
+        "sources": {
+          "a": "sensor-a",
+          "b": "sensor-b"
+        },
+        "high_m": 2.0,
+        "minimum_m": 0.0,
+        "maximum_m": 10.0,
+        "agreement_m": 0.15,
+        "jump_m": 0.5,
+        "max_gap_seconds": 90,
+        "peer_skew_seconds": 15
+      },
+      "pairs": 10,
+      "real_confirmed": 0,
+      "real_not_confirmed": 10,
+      "median_confirmation_seconds": null,
+      "false_confirmed": 0,
+      "real_final_statuses": {
+        "persistent_single_source": 10
+      },
+      "fault_final_statuses": {
+        "isolated_possible_fault": 10
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "condition": "missing_peer",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "isolated_possible_fault",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 0,
+          "condition": "missing_peer",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "persistent_single_source",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 1,
+          "condition": "missing_peer",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "isolated_possible_fault",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 1,
+          "condition": "missing_peer",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "persistent_single_source",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 2,
+          "condition": "missing_peer",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "isolated_possible_fault",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 2,
+          "condition": "missing_peer",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "persistent_single_source",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 3,
+          "condition": "missing_peer",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "isolated_possible_fault",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 3,
+          "condition": "missing_peer",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "persistent_single_source",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 4,
+          "condition": "missing_peer",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "isolated_possible_fault",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 4,
+          "condition": "missing_peer",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "persistent_single_source",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 5,
+          "condition": "missing_peer",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "isolated_possible_fault",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 5,
+          "condition": "missing_peer",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "persistent_single_source",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 6,
+          "condition": "missing_peer",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "isolated_possible_fault",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 6,
+          "condition": "missing_peer",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "persistent_single_source",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 7,
+          "condition": "missing_peer",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "isolated_possible_fault",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 7,
+          "condition": "missing_peer",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "persistent_single_source",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 8,
+          "condition": "missing_peer",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "isolated_possible_fault",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 8,
+          "condition": "missing_peer",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "persistent_single_source",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 9,
+          "condition": "missing_peer",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "isolated_possible_fault",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 9,
+          "condition": "missing_peer",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "persistent_single_source",
+          "first_confirmation_seconds": null
+        }
+      ]
+    },
+    "missing_followup": {
+      "station": {
+        "sources": {
+          "a": "sensor-a",
+          "b": "sensor-b"
+        },
+        "high_m": 2.0,
+        "minimum_m": 0.0,
+        "maximum_m": 10.0,
+        "agreement_m": 0.15,
+        "jump_m": 0.5,
+        "max_gap_seconds": 90,
+        "peer_skew_seconds": 15
+      },
+      "pairs": 10,
+      "real_confirmed": 0,
+      "real_not_confirmed": 10,
+      "median_confirmation_seconds": null,
+      "false_confirmed": 0,
+      "real_final_statuses": {
+        "unconfirmed_high": 10
+      },
+      "fault_final_statuses": {
+        "unconfirmed_high": 10
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "condition": "missing_followup",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "unconfirmed_high",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 0,
+          "condition": "missing_followup",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "unconfirmed_high",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 1,
+          "condition": "missing_followup",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "unconfirmed_high",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 1,
+          "condition": "missing_followup",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "unconfirmed_high",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 2,
+          "condition": "missing_followup",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "unconfirmed_high",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 2,
+          "condition": "missing_followup",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "unconfirmed_high",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 3,
+          "condition": "missing_followup",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "unconfirmed_high",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 3,
+          "condition": "missing_followup",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "unconfirmed_high",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 4,
+          "condition": "missing_followup",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "unconfirmed_high",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 4,
+          "condition": "missing_followup",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "unconfirmed_high",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 5,
+          "condition": "missing_followup",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "unconfirmed_high",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 5,
+          "condition": "missing_followup",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "unconfirmed_high",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 6,
+          "condition": "missing_followup",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "unconfirmed_high",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 6,
+          "condition": "missing_followup",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "unconfirmed_high",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 7,
+          "condition": "missing_followup",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "unconfirmed_high",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 7,
+          "condition": "missing_followup",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "unconfirmed_high",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 8,
+          "condition": "missing_followup",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "unconfirmed_high",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 8,
+          "condition": "missing_followup",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "unconfirmed_high",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 9,
+          "condition": "missing_followup",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "unconfirmed_high",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 9,
+          "condition": "missing_followup",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "unconfirmed_high",
+          "first_confirmation_seconds": null
+        }
+      ]
+    },
+    "shared_channel": {
+      "station": {
+        "sources": {
+          "a": "sensor-a",
+          "b": "sensor-a"
+        },
+        "high_m": 2.0,
+        "minimum_m": 0.0,
+        "maximum_m": 10.0,
+        "agreement_m": 0.15,
+        "jump_m": 0.5,
+        "max_gap_seconds": 90,
+        "peer_skew_seconds": 15
+      },
+      "pairs": 10,
+      "real_confirmed": 0,
+      "real_not_confirmed": 10,
+      "median_confirmation_seconds": null,
+      "false_confirmed": 0,
+      "real_final_statuses": {
+        "persistent_single_source": 10
+      },
+      "fault_final_statuses": {
+        "isolated_possible_fault": 10
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "condition": "shared_channel",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "isolated_possible_fault",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 0,
+          "condition": "shared_channel",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "persistent_single_source",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 1,
+          "condition": "shared_channel",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "isolated_possible_fault",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 1,
+          "condition": "shared_channel",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "persistent_single_source",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 2,
+          "condition": "shared_channel",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "isolated_possible_fault",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 2,
+          "condition": "shared_channel",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "persistent_single_source",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 3,
+          "condition": "shared_channel",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "isolated_possible_fault",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 3,
+          "condition": "shared_channel",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "persistent_single_source",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 4,
+          "condition": "shared_channel",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "isolated_possible_fault",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 4,
+          "condition": "shared_channel",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "persistent_single_source",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 5,
+          "condition": "shared_channel",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "isolated_possible_fault",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 5,
+          "condition": "shared_channel",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "persistent_single_source",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 6,
+          "condition": "shared_channel",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "isolated_possible_fault",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 6,
+          "condition": "shared_channel",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "persistent_single_source",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 7,
+          "condition": "shared_channel",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "isolated_possible_fault",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 7,
+          "condition": "shared_channel",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "persistent_single_source",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 8,
+          "condition": "shared_channel",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "isolated_possible_fault",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 8,
+          "condition": "shared_channel",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "persistent_single_source",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 9,
+          "condition": "shared_channel",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "isolated_possible_fault",
+          "first_confirmation_seconds": null
+        },
+        {
+          "seed": 9,
+          "condition": "shared_channel",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "persistent_single_source",
+          "first_confirmation_seconds": null
+        }
+      ]
+    },
+    "false_peer_high": {
+      "station": {
+        "sources": {
+          "a": "sensor-a",
+          "b": "sensor-b"
+        },
+        "high_m": 2.0,
+        "minimum_m": 0.0,
+        "maximum_m": 10.0,
+        "agreement_m": 0.15,
+        "jump_m": 0.5,
+        "max_gap_seconds": 90,
+        "peer_skew_seconds": 15
+      },
+      "pairs": 10,
+      "real_confirmed": 10,
+      "real_not_confirmed": 0,
+      "median_confirmation_seconds": 7.5,
+      "false_confirmed": 10,
+      "real_final_statuses": {
+        "corroborated_high": 10
+      },
+      "fault_final_statuses": {
+        "corroborated_high": 10
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "condition": "false_peer_high",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 11
+        },
+        {
+          "seed": 0,
+          "condition": "false_peer_high",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 11
+        },
+        {
+          "seed": 1,
+          "condition": "false_peer_high",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 4
+        },
+        {
+          "seed": 1,
+          "condition": "false_peer_high",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 4
+        },
+        {
+          "seed": 2,
+          "condition": "false_peer_high",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 2
+        },
+        {
+          "seed": 2,
+          "condition": "false_peer_high",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 2
+        },
+        {
+          "seed": 3,
+          "condition": "false_peer_high",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 6
+        },
+        {
+          "seed": 3,
+          "condition": "false_peer_high",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 6
+        },
+        {
+          "seed": 4,
+          "condition": "false_peer_high",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 7
+        },
+        {
+          "seed": 4,
+          "condition": "false_peer_high",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 7
+        },
+        {
+          "seed": 5,
+          "condition": "false_peer_high",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 13
+        },
+        {
+          "seed": 5,
+          "condition": "false_peer_high",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 13
+        },
+        {
+          "seed": 6,
+          "condition": "false_peer_high",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 11
+        },
+        {
+          "seed": 6,
+          "condition": "false_peer_high",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 11
+        },
+        {
+          "seed": 7,
+          "condition": "false_peer_high",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 8
+        },
+        {
+          "seed": 7,
+          "condition": "false_peer_high",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 8
+        },
+        {
+          "seed": 8,
+          "condition": "false_peer_high",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 7
+        },
+        {
+          "seed": 8,
+          "condition": "false_peer_high",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 7
+        },
+        {
+          "seed": 9,
+          "condition": "false_peer_high",
+          "real_rise": false,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 11
+        },
+        {
+          "seed": 9,
+          "condition": "false_peer_high",
+          "real_rise": true,
+          "initial_status": "unconfirmed_high",
+          "final_status": "corroborated_high",
+          "first_confirmation_seconds": 11
+        }
+      ]
+    }
+  }
+}

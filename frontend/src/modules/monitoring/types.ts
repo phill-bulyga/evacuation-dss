@@ -66,6 +66,32 @@ export interface ProcessedView {
   method_version: string
   measurements: (Measurement & { original_value: number; original_unit: string; flags: string[] })[]
   windows: { zone_id: string; window_start: string; state_revision: number | null }[]
+  water_assessment?: WaterAssessment | null
+}
+export interface WaterAssessment {
+  station_id: string
+  value_m: number
+  high_m: number
+  evidence_raw_ids: number[]
+  status: 'unconfirmed_high' | 'corroborated_high' | 'conflicting_readings' |
+    'persistent_single_source' | 'isolated_possible_fault' | 'outside_range' |
+    'ambiguous_timestamp' | 'context_limit'
+}
+export type WaterReplayKind = 'rise' | 'spike'
+export interface ReplayReading {
+  id: number
+  source_id: string
+  observed_seconds: number
+  received_seconds: number
+  level_m: number
+}
+export interface WaterReplay {
+  kind: WaterReplayKind
+  high_m: number
+  peak_id: number
+  zone: Polygon
+  stations: { source_id: string; location: Point }[]
+  frames: { elapsed_seconds: number; received: ReplayReading[]; assessment: WaterAssessment | null }[]
 }
 export interface ParameterState {
   unit: string

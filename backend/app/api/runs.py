@@ -4,12 +4,15 @@ from fastapi import APIRouter, HTTPException, Query
 
 from app.api.dependencies import ServiceDependency, SessionDependency
 from app.db.repository import get_run, list_runs, save_run
+from app.decision.domain.exceptions import ValidationError
 from app.decision.schemas.explanation import DecisionExplanation
 from app.decision.schemas.history import ReplayResult, RunComparison, RunDetail, RunPage
 from app.decision.schemas.models import GroupDecisionResult
+from app.decision.schemas.robustness import RobustnessReport
 from app.decision.schemas.sensitivity import SensitivityReport, SensitivityRequest
 from app.decision.services.comparison import compare_results
 from app.decision.services.explanation import explain_decision
+from app.decision.services.robustness import analyze_robustness
 from app.decision.services.sensitivity import analyze_sensitivity
 
 router = APIRouter(prefix="/api/v1/decision/runs", tags=["decision runs"])
@@ -56,6 +59,17 @@ def get_run_sensitivity(
 ) -> SensitivityReport:
     run = run_or_404(session, run_id)
     return analyze_sensitivity(run, grid, service)
+
+
+@router.post("/{run_id}/robustness", response_model=RobustnessReport)
+def get_run_robustness(
+    run_id: str, session: SessionDependency, service: ServiceDependency
+) -> RobustnessReport:
+    run = run_or_404(session, run_id)
+    try:
+        return analyze_robustness(run, service)
+    except ValidationError as exc:
+        raise HTTPException(422, str(exc)) from exc
 
 
 @router.post("/{run_id}/replay", response_model=ReplayResult)

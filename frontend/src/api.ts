@@ -1,6 +1,7 @@
 import type {
   DecisionRequest,
   DecisionResult,
+  RobustnessReport,
   RunDetail,
   RunSummary,
   SuiteOutcome,
@@ -38,6 +39,10 @@ export const api = {
     .then(({ data }) => data),
   run: (id: string) => request<RunDetail>(`/api/v1/decision/runs/${encodeURIComponent(id)}`)
     .then(({ data }) => data),
+  robustness: (id: string) =>
+    request<RobustnessReport>(`/api/v1/decision/runs/${encodeURIComponent(id)}/robustness`, {
+      method: 'POST',
+    }).then(({ data }) => data),
   testSuite: (payload: object) => request<SuiteOutcome>('/api/v1/decision/testing/run', {
     method: 'POST', body: JSON.stringify(payload),
   }).then(({ data }) => data),

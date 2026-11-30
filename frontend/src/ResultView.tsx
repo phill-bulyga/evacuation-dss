@@ -5,6 +5,7 @@ import {
 import EmojiEventsRoundedIcon from '@mui/icons-material/EmojiEventsRounded'
 import GroupsRoundedIcon from '@mui/icons-material/GroupsRounded'
 import VerifiedRoundedIcon from '@mui/icons-material/VerifiedRounded'
+import { RobustnessPanel } from './RobustnessPanel'
 import type { DecisionRequest, DecisionResult } from './types'
 
 type Props = { request: DecisionRequest; result: DecisionResult; runId?: string | null }
@@ -61,6 +62,8 @@ export function ResultView({ request, result, runId }: Props) {
         </Box>)}
       </Stack>
     </Card>
+
+    {runId && scores.length > 1 && <RobustnessPanel key={runId} runId={runId} names={names} />}
 
     <Card className="section-card">
       <Stack direction="row" alignItems="center" spacing={1} mb={2}>

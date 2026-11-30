@@ -55,6 +55,28 @@
 .monitor-break { overflow-wrap: anywhere; }
 .monitor-provenance { display: flex; align-items: center; gap: 5px; font-size: .8rem; overflow-wrap: anywhere; border-bottom: 1px solid #edf2f0; }
 .monitor-provenance .MuiButton-root { flex-shrink: 0; }
+.replay-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.replay-header .MuiTextField-root { min-width: 190px; }
+.replay-controls .replay-clock { font-size: clamp(2rem, 5vw, 2.85rem); font-weight: 750; line-height: 1; font-variant-numeric: tabular-nums; }
+.replay-controls .MuiSlider-root { display: block; width: calc(100% - 12px); margin: 13px 6px 0; }
+.replay-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.replay-map-panel .monitor-map { height: clamp(265px, 34vw, 385px); }
+.replay-map-panel .leaflet-tooltip { font: 600 12px system-ui, sans-serif; }
+.replay-assessment { border-left-width: 4px !important; }
+.replay-reading { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-block: 10px; border-bottom: 1px solid #edf2f0; }
+.replay-reading:last-child { border-bottom: 0; padding-bottom: 0; }
+.replay-reading .MuiButton-root { white-space: nowrap; }
+.replay-legend { display: inline-flex; align-items: center; gap: 6px; font-size: .76rem; color: #526e75; }
+.replay-legend > span { width: 9px; height: 9px; border-radius: 50%; }
+.replay-chart { height: 155px; position: relative; margin: 23px 16px 0 38px; border-left: 1px solid #c9dcd8; }
+.replay-chart-line, .replay-chart-threshold { width: 100%; border-top: 1px solid #e4eeeb; position: absolute; }
+.replay-chart-line > span { position: absolute; left: -9px; top: 0; transform: translate(-100%, -50%); font-size: .72rem; color: #526e75; white-space: nowrap; }
+.replay-chart-threshold { border-top: 1px dashed #a86b22; pointer-events: none; }
+.replay-chart-threshold > span { position: absolute; right: 0; top: 0; transform: translateY(-100%); color: #835117; font-size: .73rem; }
+.replay-chart-time { height: 100%; border-left: 1px dashed #668788; position: absolute; }
+.replay-chart-dot { position: absolute; width: 13px; aspect-ratio: 1; border: 1px solid white; border-radius: 50%; transform: translate(-50%, -50%); }
+.replay-chart-dot-peer { width: 8px; border-radius: 2px; z-index: 1; }
+.replay-chart-labels { margin: 7px 4px 3px 28px; display: flex; justify-content: space-between; color: #526e75; font-size: .73rem; font-variant-numeric: tabular-nums; }
 @media (max-width: 950px) {
   .monitor-toolbar-actions { margin: 0 0 8px; }
   .monitor-two-cols { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); }
@@ -62,6 +84,7 @@
 @media (max-width: 700px) {
   .monitor-hero { padding: 18px; border-radius: 14px; }
   .monitor-two-cols { grid-template-columns: minmax(0, 1fr); }
+  .replay-grid { grid-template-columns: minmax(0, 1fr); }
   .monitor-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .monitor-panel, .monitor-metric { padding: 13px; }
   .monitor-toolbar .MuiTabs-root { flex: 1 1 100%; }

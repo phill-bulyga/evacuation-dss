@@ -27,9 +27,9 @@ const fields: { key: NumberField; label: string; min: number; max: number; step:
   { key: 'max_delay_seconds', label: 'Запаздывание до, с', min: 0, max: 3600, step: 1 },
 ]
 
-export function Scenarios({ runs, selected, onSelect, showStates, refresh, version, canOperate }: {
+export function Scenarios({ runs, selected, onSelect, showStates, openReplay, refresh, version, canOperate }: {
   canOperate: boolean; runs: Remote<ScenarioRun[]>; selected: string; onSelect: (run: ScenarioRun) => void
-  showStates: (run: ScenarioRun) => void; refresh: () => void; version: number
+  showStates: (run: ScenarioRun) => void; openReplay: () => void; refresh: () => void; version: number
 }) {
   const [configuration, setConfiguration] = useState(defaults)
   const [advanced, setAdvanced] = useState(false)
@@ -64,6 +64,7 @@ export function Scenarios({ runs, selected, onSelect, showStates, refresh, versi
 
   return <Stack spacing={2}>
     {error && <Alert severity="error">{error}</Alert>}
+    <Button variant="outlined" sx={{ alignSelf: 'start' }} onClick={openReplay}>Учебное воспроизведение</Button>
     <div className="monitor-two-cols">
       {canOperate && <Card className="monitor-panel" component="form" onSubmit={event => {
         event.preventDefault()

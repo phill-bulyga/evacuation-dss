@@ -6,7 +6,7 @@ import {
 } from '@mui/material'
 import { monitor } from './api'
 import { useRemote } from './hooks'
-import { date, Empty, errorText, modalities, num, parameters, Pending, short, unit } from './shared'
+import { date, Empty, errorText, modalities, num, parameters, Pending, short, unit, waterStatuses } from './shared'
 import type { ImportResult, SourceView } from './types'
 
 type Journal = 'events' | 'rejections' | 'errors'
@@ -61,6 +61,7 @@ export function EventDialog({ rawId, close, version }: { rawId: number; close: (
   const processed = useRemote(signal => event.data?.processed ? monitor.processed(rawId, signal) : Promise.resolve(null),
     `${rawId}:${Boolean(event.data?.processed)}`, version)
   const entry = event.data
+  const water = processed.data?.water_assessment
   return <Dialog open onClose={close} maxWidth="sm" fullWidth>
     <DialogTitle>Событие {rawId}</DialogTitle>
     <DialogContent dividers>
@@ -82,6 +83,15 @@ export function EventDialog({ rawId, close, version }: { rawId: number; close: (
         </>}
         {entry?.processed && <Pending remote={processed} />}
         {processed.data && <>
+          {water && <Alert severity={water.status === 'corroborated_high' ? 'info' : 'warning'}>
+            <Typography fontWeight={700}>{waterStatuses[water.status]}</Typography>
+            <Typography variant="body2">
+              Станция {water.station_id} · {num(water.value_m, 3)} м · порог {num(water.high_m, 3)} м
+            </Typography>
+            {!!water.evidence_raw_ids.length && <Typography variant="body2">
+              Наблюдения для проверки: {water.evidence_raw_ids.join(', ')}
+            </Typography>}
+          </Alert>}
           <Typography fontWeight={700}>Нормализация и окна</Typography>
           {processed.data.measurements.map(value => <Typography variant="body2" key={value.parameter}>
             {parameters[value.parameter] ?? value.parameter}: {num(value.original_value, 3)} {unit(value.original_unit)}

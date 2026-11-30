@@ -1,7 +1,7 @@
 import type {
   EventView, ImportResult, NearbyObservation, ProcessedView, ProcessingError, Provenance, QualitySummary, QueueHealth,
   Rejection, RunMode, ScenarioConfig, ScenarioRun, SourceInput, SourceView,
-  StateView, Statistics, Truth, Zone,
+  StateView, Statistics, Truth, WaterReplay, WaterReplayKind, Zone,
 } from './types'
 
 export interface AccessView {
@@ -75,6 +75,7 @@ export const monitor = {
   provenance: (state: number, signal: AbortSignal) =>
     read<Provenance>(`/states/${id(state)}/provenance`, {}, signal),
   runs: (signal?: AbortSignal) => read<ScenarioRun[]>('/scenario-runs', { limit: 40 }, signal),
+  waterReplay: (kind: WaterReplayKind, signal: AbortSignal) => read<WaterReplay>('/scenarios/water-replay', { kind }, signal),
   createScenario: (config: ScenarioConfig) => write<{ id: string }>('/scenarios', 'POST', config),
   start: (scenario: string, mode: RunMode) =>
     write<ScenarioRun>(`/scenarios/${id(scenario)}/runs`, 'POST', { mode }),

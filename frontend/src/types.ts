@@ -49,6 +49,25 @@ export type RunSummary = {
 
 export type RunDetail = { id: string; request: DecisionRequest; result: DecisionResult }
 
+export type LeaderFrequencies = {
+  cases: number
+  changed: number
+  leader_counts: Record<string, number>
+}
+
+export type RobustnessReport = {
+  run_id: string
+  engine_version: string
+  saved_leader_id: string
+  baseline_leader_id: string
+  noise_seed: number
+  max_score_shift: number
+  noise: LeaderFrequencies
+  expert_count: number
+  omission: LeaderFrequencies
+  omitted_experts: { expert_id: string; leader_id: string }[]
+}
+
 export type SuiteOutcome = {
   mode: 'dataset' | 'generated'
   checked: number

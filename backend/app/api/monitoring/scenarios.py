@@ -20,6 +20,7 @@ from app.monitoring.scenarios import Manifest, RunMode, ScenarioConfig, Scenario
 from app.monitoring.schemas import Contract
 from app.monitoring.spatial import validate_geometry
 from app.monitoring.synchronization import utc
+from app.monitoring.water_replay import ReplayKind, WaterReplay, build_water_replay
 
 router = APIRouter(prefix="/api/v1/monitoring", tags=["monitoring"])
 Limit = Annotated[int, Query(ge=1, le=100)]
@@ -49,6 +50,11 @@ class RunView(Contract):
     failed: int
     manifest: Manifest
     config: ScenarioConfig
+
+
+@router.get("/scenarios/water-replay")
+def water_replay(kind: ReplayKind = "rise") -> WaterReplay:
+    return build_water_replay(kind)
 
 
 def retrieve(run_id: str, session: SessionDependency, *, lock: bool = False) -> ScenarioRun:

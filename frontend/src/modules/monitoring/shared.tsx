@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Alert, Box, Chip, LinearProgress, Typography } from '@mui/material'
 import type { Remote } from './hooks'
-import type { Modality, ScenarioKind, ScenarioRun, SourceStatus } from './types'
+import type { Modality, ScenarioKind, ScenarioRun, SourceStatus, WaterAssessment } from './types'
 
 export const scenarios: Record<ScenarioKind, string> = {
   fire: 'Пожар', flood: 'Наводнение', industrial: 'Промышленная авария', normal: 'Штатная работа',
@@ -12,6 +12,16 @@ export const modalities: Record<Modality, string> = {
 export const parameters: Record<string, string> = {
   gas_concentration: 'Концентрация газа', smoke: 'Дым', speed: 'Скорость',
   temperature: 'Температура', water_level: 'Уровень воды',
+}
+export const waterStatuses: Record<WaterAssessment['status'], string> = {
+  unconfirmed_high: 'Высокое показание, ожидает подтверждения',
+  corroborated_high: 'Высокий уровень подтверждён независимым каналом',
+  conflicting_readings: 'Независимые каналы расходятся',
+  persistent_single_source: 'Высокое показание держится на одном датчике',
+  isolated_possible_fault: 'Одиночный всплеск, возможен сбой датчика',
+  outside_range: 'Показание вне диапазона измерения',
+  ambiguous_timestamp: 'У датчика несколько отсчётов в один момент',
+  context_limit: 'Высокое показание, превышен лимит контекста проверки',
 }
 export const runStatuses: Record<ScenarioRun['status'], string> = {
   scheduled: 'В очереди', running: 'Идёт воспроизведение', draining: 'Обработка событий',
@@ -28,7 +38,7 @@ export const date = (value: string | null | undefined) =>
 export const time = (value: string) =>
   new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit' }).format(new Date(value))
 export const short = (id: string) => id.includes(':') ? id.slice(id.lastIndexOf(':') + 1) : id
-export const unit = (name: string) => ({ degC: '°C', m: 'м', 'm/s': 'м/с' }[name] ?? name)
+export const unit = (name: string) => ({ degC: '°C', cm: 'см', m: 'м', 'm/s': 'м/с' }[name] ?? name)
 export const errorText = (reason: unknown) => reason instanceof Error ? reason.message : 'Не удалось выполнить запрос'
 export const runActive = (run: ScenarioRun) => ['scheduled', 'running', 'draining'].includes(run.status)
 

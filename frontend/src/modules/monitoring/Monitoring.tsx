@@ -5,6 +5,7 @@ import MapRoundedIcon from '@mui/icons-material/MapRounded'
 import LayersRoundedIcon from '@mui/icons-material/LayersRounded'
 import ScienceRoundedIcon from '@mui/icons-material/ScienceRounded'
 import HistoryRoundedIcon from '@mui/icons-material/HistoryRounded'
+import SlideshowRoundedIcon from '@mui/icons-material/SlideshowRounded'
 import RefreshRoundedIcon from '@mui/icons-material/RefreshRounded'
 import {
   Box, Button, Card, Chip, IconButton, MenuItem, Stack, Tab, Tabs, TextField, Tooltip, Typography,
@@ -19,6 +20,7 @@ import { Scenarios } from './Scenarios'
 import { date, modalities, Pending, scenarios } from './shared'
 import { Sources } from './Sources'
 import { States } from './States'
+import { WaterReplay } from './WaterReplay'
 import type { ScenarioRun, SourceView } from './types'
 import './monitoring.css'
 
@@ -28,6 +30,7 @@ const pages = [
   { id: 'map', label: 'Карта', icon: MapRoundedIcon },
   { id: 'states', label: 'Состояния', icon: LayersRoundedIcon },
   { id: 'scenarios', label: 'Сценарии', icon: ScienceRoundedIcon },
+  { id: 'replay', label: 'Воспроизведение', icon: SlideshowRoundedIcon },
   { id: 'history', label: 'Журнал', icon: HistoryRoundedIcon },
 ] as const
 type Page = typeof pages[number]['id']
@@ -95,8 +98,8 @@ export function Monitoring({ access, signOut }: { access: AccessView; signOut: (
         <Typography component="p">Источники, наблюдения и состояния зон</Typography>
       </div>
       <Stack direction="row" gap={.75} flexWrap="wrap" alignItems="center">
-        <Chip variant="outlined" size="small" className="monitor-connection"
-          label={connection === 'live' ? 'Автообновление' : connection === 'connecting' ? 'Подключение' : 'Обновление по опросу'} />
+        {page !== 'replay' && <Chip variant="outlined" size="small" className="monitor-connection"
+          label={connection === 'live' ? 'Автообновление' : connection === 'connecting' ? 'Подключение' : 'Обновление по опросу'} />}
         {access.required && access.role && <>
           <Chip size="small" className="monitor-connection" label={roles[access.role]} title={access.user ?? ''} />
           <Button size="small" sx={{ color: 'white' }} onClick={signOut}>Выйти</Button>
@@ -108,16 +111,16 @@ export function Monitoring({ access, signOut }: { access: AccessView; signOut: (
         aria-label="Разделы мониторинга" variant="scrollable" scrollButtons="auto" allowScrollButtonsMobile>
         {pages.map(({ id, label, icon: Icon }) => <Tab key={id} value={id} label={label} icon={<Icon fontSize="small" />} iconPosition="start" />)}
       </Tabs>
-      <Stack className="monitor-toolbar-actions" direction="row" gap={.5} alignItems="center">
+      {page !== 'replay' && <Stack className="monitor-toolbar-actions" direction="row" gap={.5} alignItems="center">
         <TextField select size="small" label="Набор данных" value={dataset}
           onChange={event => changeDataset(event.target.value)} className="monitor-dataset">
           {!datasets.some(item => item.id === dataset) && <MenuItem value={dataset}>{dataset}</MenuItem>}
           {datasets.map(item => <MenuItem key={item.id} value={item.id}>{item.label}</MenuItem>)}
         </TextField>
         <Tooltip title="Обновить данные"><IconButton aria-label="Обновить данные" onClick={refresh}><RefreshRoundedIcon /></IconButton></Tooltip>
-      </Stack>
+      </Stack>}
     </div>
-    {dataset !== 'live' && <Chip sx={{ mb: 1.75 }} size="small" color="warning" variant="outlined" label="Синтетические данные" />}
+    {page !== 'replay' && dataset !== 'live' && <Chip sx={{ mb: 1.75 }} size="small" color="warning" variant="outlined" label="Синтетические данные" />}
     {page === 'overview' && <Overview statistics={stats} health={queue} quality={quality} latest={latest}
       zones={zones.data ?? []} sources={scoped} events={events} dataset={dataset} open={setPage} onEvent={setEventId} />}
     {page === 'sources' && <Sources remote={sourceData} refresh={refresh} inspect={showHistory} canManage={canManage} />}
@@ -142,7 +145,8 @@ export function Monitoring({ access, signOut }: { access: AccessView; signOut: (
     </Card>}</Nearby>}
     {page === 'states' && <States key={dataset} dataset={dataset} zones={zones.data ?? []} version={version} inspect={setEventId} />}
     {page === 'scenarios' && <Scenarios canOperate={canOperate} runs={runs} selected={dataset} onSelect={run => changeDataset(run.dataset)}
-      showStates={showStates} refresh={refresh} version={version} />}
+      showStates={showStates} openReplay={() => setPage('replay')} refresh={refresh} version={version} />}
+    {page === 'replay' && <WaterReplay />}
     {page === 'history' && <History canOperate={canOperate} key={dataset + focusSource} dataset={dataset} sources={scoped} initialSource={focusSource}
       version={version} inspect={setEventId} refresh={refresh} />}
     {eventId !== null && <EventDialog rawId={eventId} close={() => setEventId(null)} version={version} />}
