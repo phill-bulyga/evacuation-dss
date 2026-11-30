@@ -12,6 +12,8 @@
 
 ## Архитектура и выполненные блоки
 
+[Общая схема архитектуры](docs/architecture/system_architecture.md) показывает, как экспертная группа приходит к выбору альтернативы.
+
 | Блок | Что реализовано | Где находится |
 |---|---|---|
 | Ввод и проверка данных | Эксперты, альтернативы, оценки, связи доверия; проверка обязательных данных и ошибок | [`backend/app/decision/schemas`](backend/app/decision/schemas), [`backend/app/decision/services/validation.py`](backend/app/decision/services/validation.py) |
@@ -75,4 +77,4 @@ Backend, frontend и PostgreSQL запускаются вместе через D
 
 ## Мониторинг
 
-Мониторинг доступен в [веб-интерфейсе](docs/monitoring/user_guide.md) рядом с групповыми решениями. Штатный запуск включает [разграничение доступа](docs/monitoring/access.md). Контур мониторинга принимает наблюдения четырёх модальностей, сохраняет исходные сообщения и нормализует измерения и формирует версии состояний зон отдельным обработчиком. В Docker Compose задания доставляются через [Redis Streams](docs/monitoring/delivery.md). [REST и MQTT](docs/monitoring/network_sources.md) настраиваются через разрешённые подключения оператора. Пример запуска и границы реализации приведены в [описании модуля](docs/monitoring/module_architecture.md). [Общая архитектура](docs/architecture/system_architecture.md) показывает место мониторинга в системе.
+Мониторинг доступен в [веб-интерфейсе](docs/monitoring/user_guide.md) рядом с групповыми решениями. Штатный запуск включает [разграничение доступа](docs/monitoring/access.md). Контур мониторинга принимает наблюдения четырёх модальностей, сохраняет исходные сообщения и нормализует измерения и формирует версии состояний зон отдельным обработчиком. В Docker Compose задания доставляются через [Redis Streams](docs/monitoring/delivery.md). [REST и MQTT](docs/monitoring/network_sources.md) настраиваются через разрешённые подключения оператора. Пример запуска и границы реализации приведены в [описании модуля](docs/monitoring/module_architecture.md).
